@@ -1,0 +1,9 @@
+# The dashboard (templates/index.html) has no build step and is published as-is.
+# The Flask API from app.py is served by the Netlify Server in netlify/server/.
+[build]
+  command = ""
+  publish = "templates"
+
+[build.environment]
+  # Netlify Server requires Node.js 24+
+  NODE_VERSION = "24"

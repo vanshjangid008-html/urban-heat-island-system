@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <title>Urban Heat Island (UHI) Command Center</title>
-  <script src="https://d3js.org"></script>
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
   <style>
     body { font-family: Arial, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 20px; }
     .grid { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; }
@@ -60,8 +60,8 @@
         const nodes = data.nodes;
         svg.selectAll("*").remove();
         const x = d3.scaleBand().domain(nodes.map(d => d.zone)).range([margin.left, width - margin.right]).padding(0.3);
-        const y = d3.scaleLinear().domain().range([height - margin.bottom, margin.top]);
-        const color = d3.scaleLinear().domain().range(["#38bdf8", "#facc15", "#ef4444"]);
+        const y = d3.scaleLinear().domain([0, Math.max(45, d3.max(nodes, d => d.temperature) || 0)]).range([height - margin.bottom, margin.top]);
+        const color = d3.scaleLinear().domain([28, 34, 40]).range(["#38bdf8", "#facc15", "#ef4444"]);
         svg.append("g").attr("transform", `translate(0,${height - margin.bottom})`).call(d3.axisBottom(x));
         svg.append("g").attr("transform", `translate(${margin.left},0)`).call(d3.axisLeft(y));
         svg.selectAll("rect").data(nodes).enter().append("rect")
